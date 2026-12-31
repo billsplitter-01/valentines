@@ -75,6 +75,7 @@ function ParticleField({ type }) {
 }
 
 function App() {
+  const [booting, setBooting] = useState(true);
   const [config, setConfig] = useState(() => {
     const saved = readLocalJson('chapters-published', null);
     const defaults = { rooms: defaultRooms, welcomeTitle: 'Seven Chapters of Us', welcomeMessage: 'To the one who makes every ordinary day feel worth remembering.', welcomeCta: 'Enter our story', creatorName: 'Vamshi', recipientName: 'Sumathi', logoUrl: '/couple-logo.svg', finaleTitle: 'My favorite chapter is whatever comes next.', finaleMessage: 'With you, every new year feels like another beautiful beginning.', defaultMusicUrl: '', showProgress: true, finaleUnlockRule: 'all' };
@@ -94,6 +95,11 @@ function App() {
     return Array.isArray(saved) ? saved : [];
   });
   const audioRef = useRef(null);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setBooting(false), 1800);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => localStorage.setItem('chapters-progress', JSON.stringify(completed)), [completed]);
   useEffect(() => {
@@ -190,6 +196,11 @@ function App() {
   }, [view, activeRoom]);
 
   return <main>
+    {booting && <div className="reload-loader" role="status" aria-label="Loading Seven Chapters">
+      <div className="reload-logo-ring">
+        <img src="/couple-logo.svg" alt="Seven Chapters logo" />
+      </div>
+    </div>}
     <audio
       ref={audioRef}
       preload="metadata"
