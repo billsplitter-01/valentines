@@ -134,7 +134,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .room-story > p:not(.eyebrow) { color: #603647; }
 .room-story h3 { margin: 18px 0 12px; color: var(--accent); font: italic 500 20px 'Cormorant Garamond', serif; }
 .room-story > p:not(.eyebrow) { max-width: 410px; color: #ddd3db; line-height: 1.7; }
-.gift-button { margin-top: 18px; width: 190px; height: 62px; display: flex; align-items: center; justify-content: space-between; border: 1px solid rgba(255,255,255,.22); border-radius: 3px; padding: 0 16px; color: #fff; background: rgba(255,255,255,.06); backdrop-filter: blur(10px); }
+.gift-button { margin-top: 18px; width: 190px; height: 62px; display: flex; align-items: center; justify-content: space-between; border: 2px solid #ff3158; border-radius: 8px; padding: 0 16px; color: #fff; background: linear-gradient(135deg, #ff173f, #d20f34); box-shadow: 0 10px 28px rgba(210,15,52,.42), 0 0 18px rgba(255,49,88,.32); backdrop-filter: blur(10px); font-weight: 700; transition: transform .2s ease, box-shadow .2s ease, filter .2s ease; }
+.gift-button:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.08); box-shadow: 0 14px 34px rgba(210,15,52,.52), 0 0 24px rgba(255,49,88,.42); }
 .polaroids { height: 82%; position: relative; }
 .polaroid { position: absolute; width: min(29vw, 330px); height: min(36vw, 410px); border: 0; padding: 12px 12px 46px; background: #f6f1e9; color: #332831; box-shadow: 0 24px 55px rgba(0,0,0,.28); }
 .polaroid img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.75) contrast(.92); }
