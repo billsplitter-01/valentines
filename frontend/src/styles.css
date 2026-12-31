@@ -109,7 +109,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .room-screen { --room: #c77f98; background: linear-gradient(125deg, color-mix(in srgb, var(--room) 38%, #f3cbd5), #e9adb9 58%, #d99ab0 100%); }
 .room-content { position: absolute; inset: 0; }
 .room-love-intro { position: absolute; z-index: 50; inset: 0; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 48%, rgba(255,248,250,.98) 0, #f7cad7 38%, #df9fb3 78%, #c7839b 100%); }
-.room-love-intro p { position: relative; z-index: 3; max-width: 92vw; margin: 0; color: #a3294a; text-align: center; font: 600 clamp(46px, 14vw, 112px)/.9 'Cormorant Garamond', serif; text-shadow: 0 8px 28px rgba(255,255,255,.82), 0 0 18px rgba(227,94,126,.28); }
+.room-love-intro p { position: relative; z-index: 3; width: 100%; max-width: 92vw; margin: 0; color: #a3294a; text-align: center; font: 600 clamp(46px, 14vw, 112px)/1 'Cormorant Garamond', serif; text-shadow: 0 8px 28px rgba(255,255,255,.82), 0 0 18px rgba(227,94,126,.28); }
 .intro-line { animation: introBlink .32s ease-in-out 2 alternate .12s; }
 .intro-line-2 { font-family: 'DM Sans', sans-serif; font-size: clamp(38px, 11vw, 92px); letter-spacing: .08em; }
 .intro-line-3 { font-style: italic; font-size: clamp(42px, 12vw, 96px); }
@@ -118,8 +118,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .intro-line-6 { font-family: 'DM Sans', sans-serif; font-size: clamp(32px, 9vw, 76px); letter-spacing: .06em; }
 .intro-line-7 { font-size: clamp(48px, 15vw, 118px); text-transform: uppercase; }
 @keyframes introBlink { 0% { filter: brightness(.75); opacity: .72; } 100% { filter: brightness(1.32); opacity: 1; } }
-.intro-heart-field { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
-.intro-heart-field i { --x: 50%; --drift: 0px; position: absolute; left: var(--x); bottom: 8%; width: 13px; height: 13px; border-radius: 3px 50% 50% 50%; background: #cf3156; filter: drop-shadow(0 0 8px rgba(255,219,227,.9)); transform: rotate(45deg); animation: introHeartRise 1.35s cubic-bezier(.16,.65,.3,1) var(--delay) both; }
+.intro-heart-field { position: absolute; z-index: 4; inset: 0; pointer-events: none; }
+.intro-heart-field i { --x: 50%; --drift: 0px; position: absolute; left: var(--x); bottom: 8%; width: 16px; height: 16px; border-radius: 3px 50% 50% 50%; background: #cf3156; filter: drop-shadow(0 0 10px rgba(255,219,227,.95)); opacity: .9; transform: rotate(45deg); animation: introHeartRise 1.35s cubic-bezier(.16,.65,.3,1) var(--delay) both; }
 .intro-heart-field i::before, .intro-heart-field i::after { content: ''; position: absolute; width: 13px; height: 13px; border-radius: 50%; background: inherit; }.intro-heart-field i::before { left: -7px; }.intro-heart-field i::after { top: -7px; }
 @keyframes introHeartRise { 0% { transform: translate(0, 60px) rotate(45deg) scale(.35); opacity: 0; } 18% { opacity: 1; } 100% { transform: translate(var(--drift), -92vh) rotate(405deg) scale(1.05); opacity: 0; } }
 .room-nav { height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 5vw; border-bottom: 1px solid rgba(255,255,255,.09); }
@@ -267,6 +267,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 @media (max-width: 640px) {
   .room-screen { min-height: 100svh; height: auto; overflow-y: auto; }
+  .room-love-intro { position: fixed; inset: 0; min-height: 100svh; padding: 0 18px 12vh; }
+  .room-love-intro p { max-width: 94vw; width: 100%; padding: 0 12px; line-height: 1.02; }
   .room-content { position: relative; inset: auto; min-height: 100svh; overflow: visible; padding-bottom: 92px; }
   .room-layout { height: auto; min-height: 0; overflow: visible; }
   .room-story { padding: 38px 24px 18px; }

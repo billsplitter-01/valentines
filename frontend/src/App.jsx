@@ -298,7 +298,7 @@ function Hallway({ rooms, completed, progress, showProgress, openRoom, playRoomM
 function Room({ room, roomNumber, roomCount, openGift, back, next, lightbox }) {
   const [opening, setOpening] = useState(true);
   useEffect(() => {
-    const timer = setTimeout(() => setOpening(false), window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1000);
+    const timer = setTimeout(() => setOpening(false), window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1400);
     return () => clearTimeout(timer);
   }, [room.id]);
   const loveLines = ['LOVE YOU', 'MY FOREVER', 'STAY WITH ME', 'YOU MAKE ME SMILE', 'YOU ARE HOME', 'MY FAVORITE PERSON', 'ONLY YOU'];
