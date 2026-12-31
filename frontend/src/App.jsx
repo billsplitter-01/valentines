@@ -140,15 +140,21 @@ function App() {
 
   const playTrack = (trackUrl) => {
     if (!trackUrl || !audioRef.current || muted) return;
-    if (audioRef.current.src !== trackUrl) audioRef.current.src = trackUrl;
+    const currentSource = audioRef.current.getAttribute('src');
+    if (currentSource !== trackUrl) {
+      audioRef.current.src = trackUrl;
+      audioRef.current.load();
+    }
     audioRef.current.loop = true;
-    audioRef.current.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+    const playPromise = audioRef.current.play();
+    if (playPromise) playPromise.then(() => setPlaying(true)).catch(() => setPlaying(false));
   };
   const enter = () => { playTrack(config.defaultMusicUrl); setView('door'); };
   const openRoom = (room) => {
     setActiveRoom(room);
     setView('room');
-    playTrack(room.musicUrl || config.defaultMusicUrl);
+    const trackUrl = room.musicUrl || config.defaultMusicUrl;
+    window.requestAnimationFrame(() => playTrack(trackUrl));
   };
   const completeRoom = () => {
     setCompleted(prev => prev.includes(activeRoom.id) ? prev : [...prev, activeRoom.id]);
@@ -183,11 +189,9 @@ function App() {
   }, [config.rooms, activeRoom, view]);
 
   useEffect(() => {
-    if (view !== 'room' || !activeRoom?.musicUrl || !audioRef.current) return;
-    if (audioRef.current.src !== activeRoom.musicUrl) {
-      audioRef.current.src = activeRoom.musicUrl;
-    }
-  }, [view, activeRoom]);
+    if (view !== 'room' || !activeRoom || !audioRef.current) return;
+    playTrack(activeRoom.musicUrl || config.defaultMusicUrl);
+  }, [view, activeRoom?.id, activeRoom?.musicUrl, config.defaultMusicUrl]);
 
   useEffect(() => {
     if (!playing) return;
