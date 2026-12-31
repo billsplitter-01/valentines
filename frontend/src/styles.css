@@ -44,26 +44,29 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 @keyframes magicalCornerSweep { 0% { right: -55vw; opacity: 0; } 12% { opacity: .9; } 72% { opacity: .72; } 100% { right: 118vw; opacity: 0; } }
 .eyebrow { margin: 0 0 16px; text-transform: uppercase; letter-spacing: .2em; font-size: 11px; font-weight: 600; }
 
-.welcome { display: grid; place-items: center; text-align: center; background: linear-gradient(155deg, rgba(255,226,234,.48), rgba(184,111,137,.32)), url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=90') center/cover, #efbdca; }
-.welcome::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, rgba(255,247,249,.12) 0 18%, rgba(194,123,146,.18) 58%, rgba(133,79,101,.48) 100%); }
+.welcome { display: grid; place-items: center; text-align: center; background: linear-gradient(135deg, rgba(255,36,92,.18), rgba(255,180,70,.12), rgba(122,55,150,.25)), url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=90') center/cover, #efbdca; }
+.welcome::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,10,28,.12), rgba(60,16,54,.28)), radial-gradient(circle at 50% 45%, rgba(255,247,249,.18) 0 18%, rgba(194,123,146,.12) 58%, rgba(133,79,101,.28) 100%); }
 .welcome-glow { position: absolute; width: 320px; height: 320px; border-radius: 50%; background: rgba(239,189,195,.16); filter: blur(55px); }
 .welcome-copy { position: relative; z-index: 2; max-width: 720px; padding: 40px 24px; }
 .welcome-copy h1 { margin: 0; font: 600 clamp(72px, 12vw, 150px)/.72 'Cormorant Garamond', serif; letter-spacing: 0; text-shadow: 0 12px 40px rgba(0,0,0,.35); }
-.welcome-copy h1 { color: #fffafd; }
-.welcome-copy h1 em { display: inline-block; margin-left: 55px; font-size: .62em; color: #fff1f5; }
-.welcome-copy .eyebrow { color: #fff8fa; }
-.welcome-message { color: #fffafc; }
+.welcome-copy h1 { color: #fff; text-shadow: 0 4px 6px rgba(70,12,42,.72), 0 14px 36px rgba(40,10,28,.55); }
+.welcome-copy h1 em { display: inline-block; margin-left: 55px; font-size: .62em; color: #ffe9ef; text-shadow: 0 4px 8px rgba(70,12,42,.72); }
+.welcome-copy .eyebrow { color: #fff7fa; text-shadow: 0 2px 6px rgba(70,12,42,.7); }
+.welcome-message { color: #fff; text-shadow: 0 2px 7px rgba(70,12,42,.78); }
 .welcome-message { max-width: 430px; margin: 34px auto 28px; font: 500 17px/1.6 'Cormorant Garamond', serif; }
-.primary-button { min-height: 54px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid rgba(255,255,255,.45); border-radius: 3px; padding: 0 24px; color: #2a1822; background: #f7dce2; box-shadow: 0 12px 40px rgba(235,173,184,.18); transition: .25s ease; }
+.primary-button { min-height: 54px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 2px solid #fff; border-radius: 6px; padding: 0 24px; color: #fff; background: linear-gradient(135deg, #ff173f, #d20f34); box-shadow: 0 12px 40px rgba(210,15,52,.38); font-weight: 700; transition: .25s ease; }
 .primary-button:hover { transform: translateY(-2px); background: #fff1f3; }
 
-.door-screen { display: grid; place-items: center; perspective: 1000px; background: radial-gradient(circle at 50% 55%, #f5d3dc 0, #c98ea3 34%, #6f4c62 68%, #33202e 100%); }
+.door-screen { display: grid; place-items: center; perspective: 1000px; background: radial-gradient(circle at 50% 42%, rgba(255,234,241,.96) 0, rgba(255,190,207,.72) 18%, rgba(211,92,133,.58) 42%, rgba(103,45,86,.92) 72%, #2d1728 100%); overflow: hidden; }
+.door-screen::before, .door-screen::after { content: ''; position: absolute; pointer-events: none; border-radius: 50%; filter: blur(18px); }
+.door-screen::before { width: 420px; height: 420px; background: rgba(255,80,116,.28); box-shadow: 0 0 120px 70px rgba(255,73,112,.22); animation: doorGlowPulse 2.4s ease-in-out infinite; }
+.door-screen::after { inset: 0; background: radial-gradient(circle at 50% 50%, transparent 0 32%, rgba(31,12,27,.12) 72%, rgba(31,12,27,.46) 100%); }
 .door-instruction { position: absolute; top: 38px; display: flex; align-items: center; gap: 8px; color: #6a2f45; font-size: 12px; text-transform: uppercase; letter-spacing: .15em; }
-.grand-door { position: relative; width: min(58vw, 440px); height: min(72vh, 620px); min-height: 430px; border: 10px solid #f1cbd5; padding: 0; background: #b96d84; box-shadow: 0 0 0 18px #6f4b5a, 0 30px 100px rgba(73,32,52,.75); transform-style: preserve-3d; overflow: visible; }
-.door-half { position: absolute; top: 0; bottom: 0; width: 50%; display: grid; place-items: center; background: linear-gradient(90deg, rgba(255,255,255,.09), transparent), repeating-linear-gradient(90deg, #a95f78 0 10px, #c27b91 10px 24px); border: 3px solid #efcbd5; transition: transform 1.6s cubic-bezier(.65,.05,.36,1); }
+.grand-door { position: relative; z-index: 3; width: min(58vw, 440px); height: min(72vh, 620px); min-height: 430px; border: 10px solid #ffdbe5; padding: 0; background: linear-gradient(135deg, #f23d61, #a90d32); box-shadow: 0 0 0 18px #6f4b5a, 0 30px 100px rgba(73,32,52,.75), 0 0 55px rgba(255,58,96,.55); transform-style: preserve-3d; overflow: visible; }
+.door-half { position: absolute; top: 0; bottom: 0; width: 50%; display: grid; place-items: center; background: linear-gradient(90deg, rgba(255,255,255,.18), transparent), repeating-linear-gradient(90deg, #cf173f 0 10px, #ed3558 10px 24px); border: 3px solid #ffd6e1; transition: transform 1.6s cubic-bezier(.65,.05,.36,1); }
 .door-left { left: 0; transform-origin: left; }
 .door-right { right: 0; transform-origin: right; }
-.door-half b { width: 82%; height: 70%; display: grid; place-items: center; border: 1px solid #f5dde4; color: #fff4f7; font: 600 12px/1 'Cormorant Garamond', serif; letter-spacing: .22em; }
+.door-half b { width: 82%; height: 70%; display: grid; place-items: center; border: 1px solid #fff0f4; color: #fff; text-shadow: 0 3px 10px rgba(78,6,27,.55); font: 600 12px/1 'Cormorant Garamond', serif; letter-spacing: .22em; }
 .door-left b { font-size: 48px; }
 .door-light { position: absolute; inset: 10%; z-index: -1; background: #fff2b5; filter: blur(14px); opacity: 0; box-shadow: 0 0 120px 60px #ffdc7c; }
 .grand-door.opening .door-left { transform: rotateY(-112deg); }
@@ -225,6 +228,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .opening-heart-field { position: absolute; z-index: 12; inset: 0; pointer-events: none; }
 .opening-heart-field i { --x: 50%; --drift: 0px; position: absolute; left: var(--x); bottom: 20%; width: 16px; height: 16px; border-radius: 3px 50% 50% 50%; background: #ffd5df; filter: drop-shadow(0 0 8px rgba(255,239,243,.9)); transform: rotate(45deg); animation: heartFly 1.9s cubic-bezier(.16,.65,.3,1) var(--delay) both; }
 .opening-heart-field i::before, .opening-heart-field i::after { content: ''; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: inherit; }.opening-heart-field i::before { left: -8px; }.opening-heart-field i::after { top: -8px; }
+@keyframes doorGlowPulse { 0%,100% { opacity: .72; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.08); } }
 .door-is-opening .door-light { background: #fff0f4; box-shadow: 0 0 140px 70px #ffd5df; }
 @keyframes heartFly { 0% { transform: translate(0, 80px) rotate(45deg) scale(.35); opacity: 0; } 18% { opacity: 1; } 100% { transform: translate(var(--drift), -72vh) rotate(405deg) scale(1.15); opacity: 0; } }
 .particles.butterflies i { border-radius: 70% 30% 70% 30%; background: #f4cfd3; }
@@ -267,6 +271,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .admin-screen { grid-template-columns: 74px 1fr; }.admin-screen aside { padding: 20px 10px; }.brand b, .admin-screen nav button:not(.active) { font-size: 0; }.admin-screen nav button { justify-content: center; }.admin-screen nav button.active { font-size: 0; }.admin-screen nav button svg { width: 18px; }.admin-main { padding: 24px 20px; }.stat-grid { grid-template-columns: repeat(2, 1fr); }.admin-panels { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
+  .welcome-copy h1 { color: #fff; text-shadow: 0 3px 7px rgba(55,8,30,.88), 0 12px 30px rgba(20,4,15,.6); }
+  .welcome-copy h1 em { color: #fff0f4; text-shadow: 0 3px 7px rgba(55,8,30,.88); }
+  .welcome-copy .eyebrow, .welcome-message { color: #fff; text-shadow: 0 2px 8px rgba(55,8,30,.9); }
   .room-screen { min-height: 100svh; height: auto; overflow-y: auto; }
   .room-love-intro { position: fixed; inset: 0; min-height: 100svh; padding: 0 18px 12vh; }
   .room-love-intro p { max-width: 94vw; width: 100%; padding: 0 12px; line-height: 1.02; }

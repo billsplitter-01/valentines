@@ -253,7 +253,7 @@ function Door({ onOpen }) {
   const open = () => { setOpening(true); setTimeout(onOpen, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1700); };
   return <motion.section className={`door-screen screen ${opening ? 'door-is-opening' : ''}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
     <ParticleField type="hearts" />
-    {opening && <div className="opening-heart-field" aria-hidden="true">{Array.from({ length: 28 }).map((_, index) => <i key={index} style={{ '--i': index, '--x': `${8 + ((index * 31) % 84)}%`, '--drift': `${((index * 29) % 140) - 70}px`, '--delay': `${(index % 8) * .07}s` }} />)}</div>}
+    <div className="opening-heart-field" aria-hidden="true">{Array.from({ length: 28 }).map((_, index) => <i key={index} style={{ '--i': index, '--x': `${8 + ((index * 31) % 84)}%`, '--drift': `${((index * 29) % 140) - 70}px`, '--delay': `${(index % 8) * .07}s` }} />)}</div>
     <div className="door-instruction"><Sparkles size={16} /> Before the next chapter</div>
     <button className={`grand-door ${opening ? 'opening' : ''}`} onClick={open} aria-label="Open entrance door">
       <span className="door-half door-left"><b>7</b></span>
