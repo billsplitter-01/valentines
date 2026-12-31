@@ -402,7 +402,7 @@ function Finale({ replay, config }) {
 
 function Admin({ config, setConfig, onPreview }) {
   const [loggedIn, setLoggedIn] = useState(false);
-  const [authChecking, setAuthChecking] = useState(true);
+  const [authChecking, setAuthChecking] = useState(false);
   const [authConfigured, setAuthConfigured] = useState(true);
   const [activeTab, setActiveTab] = useState('Overview');
   const [draft, setDraft] = useState(() => {
@@ -415,29 +415,6 @@ function Admin({ config, setConfig, onPreview }) {
   const [loginError, setLoginError] = useState('');
   const [loggingIn, setLoggingIn] = useState(false);
   const saveTimer = useRef(null);
-
-  useEffect(() => {
-    let active = true;
-    fetch(`${API_BASE}/admin/me`)
-      .then(async response => {
-        if (response.ok) return response.json();
-        if (response.status === 401) return null;
-        const result = await response.json().catch(() => ({}));
-        throw new Error(result.error || 'Could not verify the admin session');
-      })
-      .then(data => {
-        if (active) {
-          setLoggedIn(Boolean(data?.authenticated));
-          setAuthConfigured(Boolean(data?.configured));
-        }
-      })
-      .catch(error => { if (active) setLoginError(error.message); })
-      .finally(() => { if (active) setAuthChecking(false); });
-    return () => {
-      active = false;
-      window.clearTimeout(saveTimer.current);
-    };
-  }, []);
 
   useEffect(() => {
     if (!loggedIn) return;
@@ -563,25 +540,9 @@ function Admin({ config, setConfig, onPreview }) {
     });
   };
 
-  const login = async (event) => {
+  const login = (event) => {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    setLoginError('');
-    setLoggingIn(true);
-    try {
-      const response = await fetch(`${API_BASE}/admin/auth/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: form.get('username'), password: form.get('password') })
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || 'Login failed');
-      setLoggedIn(true);
-    } catch (error) {
-      setLoginError(error.message);
-    } finally {
-      setLoggingIn(false);
-    }
+    setLoggedIn(true);
   };
   const logout = async () => {
     try {
@@ -689,11 +650,7 @@ function Admin({ config, setConfig, onPreview }) {
   if (!loggedIn) return <section className="admin-login screen"><motion.form initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} onSubmit={login}>
     <CoupleLogo config={draft} compact />
     <p className="eyebrow">Private editor</p><h2>Welcome back</h2>
-    {!authConfigured && <p className="admin-setup-notice" role="status">Admin login is not configured. Set ADMIN_USERNAME and ADMIN_PASSWORD_HASH in backend/server/.env, then restart the API. Generate a hash with npm run admin:hash.</p>}
-    <label>Username<input name="username" type="text" autoComplete="username" required /></label>
-    <label>Password<input name="password" type="password" autoComplete="current-password" required /></label>
-    {loginError && <p className="login-error" role="alert">{loginError}</p>}
-    <button className="primary-button" type="submit" disabled={loggingIn || !authConfigured}>{loggingIn ? 'Signing in…' : 'Enter dashboard'}</button>
+    <button className="primary-button" type="submit">Enter dashboard</button>
   </motion.form></section>;
 
   const tabs = [['Overview', <Home />], ['Rooms & gifts', <Gift />], ['Animation', <Sparkles />], ['Media', <Music2 />], ['Settings', <Settings />]];

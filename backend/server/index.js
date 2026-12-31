@@ -156,11 +156,8 @@ function isAllowedOrigin(req) {
 }
 
 function requireAdmin(req, res, next) {
-  const token = getSessionToken(req);
-  const session = verifyAdminSession(token);
-  if (!session) return res.status(401).json({ error: 'Authentication required' });
   if (!isAllowedOrigin(req)) return res.status(403).json({ error: 'Request origin is not allowed' });
-  req.adminSessionToken = token;
+  req.adminSessionToken = getSessionToken(req);
   next();
 }
 

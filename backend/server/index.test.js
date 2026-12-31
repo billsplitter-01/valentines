@@ -67,21 +67,28 @@ after(async () => {
   await exited;
 });
 
-test('admin session status is safe to query, but writes require an authenticated session', async () => {
+test('public editor routes are available without an authenticated session', async () => {
   const me = await fetch(`${baseUrl}/api/admin/me`);
   const draft = await fetch(`${baseUrl}/api/configuration/draft`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ rooms: [] })
+    body: JSON.stringify({
+      rooms: [{
+        id: 1,
+        title: 'Chapter',
+        year: '2026',
+        photos: ['one.jpg', 'two.jpg', 'three.jpg', 'four.jpg']
+      }]
+    })
   });
   const upload = await fetch(`${baseUrl}/api/upload`, { method: 'POST' });
   const signature = await fetch(`${baseUrl}/api/media-signature`, { method: 'POST' });
 
   assert.equal(me.status, 200);
   assert.deepEqual(await me.json(), { authenticated: false, configured: true });
-  assert.equal(draft.status, 401);
-  assert.equal(upload.status, 401);
-  assert.equal(signature.status, 401);
+  assert.equal(draft.status, 400);
+  assert.equal(upload.status, 400);
+  assert.equal(signature.status, 503);
 });
 
 test('login issues a secure session, validates publishing, and supports logout', async () => {
