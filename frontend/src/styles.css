@@ -266,6 +266,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .admin-screen { grid-template-columns: 74px 1fr; }.admin-screen aside { padding: 20px 10px; }.brand b, .admin-screen nav button:not(.active) { font-size: 0; }.admin-screen nav button { justify-content: center; }.admin-screen nav button.active { font-size: 0; }.admin-screen nav button svg { width: 18px; }.admin-main { padding: 24px 20px; }.stat-grid { grid-template-columns: repeat(2, 1fr); }.admin-panels { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
+  .room-screen { min-height: 100svh; height: auto; overflow-y: auto; }
+  .room-content { position: relative; inset: auto; min-height: 100svh; overflow: visible; padding-bottom: 92px; }
+  .room-layout { height: auto; min-height: 0; overflow: visible; }
+  .room-story { padding: 38px 24px 18px; }
+  .polaroids { width: 100%; height: 520px; min-height: 520px; padding: 12px 0 46px; overflow: visible; }
+  .polaroid { width: 52vw; height: 238px; padding: 10px 10px 38px; }
+  .p0 { left: 4%; top: 22px; }
+  .p1 { left: 42%; top: 128px; z-index: 2; }
+  .p2 { left: 12%; right: auto; top: 270px; bottom: auto; z-index: 3; }
+  .room-footer { position: fixed; z-index: 90; height: 58px; }
+  .room-footer button { color: #54283a; }
+  .floating-controls { z-index: 95; bottom: 66px; }
   .welcome { min-height: 100svh; background-position: 58% center; }.welcome-copy { width: 100%; max-width: 390px; padding: 78px 18px 24px; }.couple-logo:not(.couple-logo-compact) { top: 12px; width: 54px; height: 54px; }.couple-logo:not(.couple-logo-compact) span { font-size: 18px; }.welcome-copy .eyebrow { max-width: 100%; white-space: normal; font-size: 9px; letter-spacing: .16em; }.welcome-copy h1 { max-width: 100%; font-size: clamp(52px, 15vw, 64px); line-height: .82; }.welcome-copy h1 em { display: block; margin: 10px 0 0; font-size: .58em; }.welcome-message { max-width: 290px; margin: 22px auto 20px; font-size: 15px; }.welcome-copy .primary-button { width: min(280px, 100%); }
   .grand-door { width: min(78vw, 330px); height: min(62svh, 520px); min-height: 360px; }.door-instruction { top: 22px; font-size: 9px; }.door-half b { font-size: 10px; }.door-left b { font-size: 38px; }
   .hallway { min-height: 100svh; height: auto; padding: 16px 12px 92px; }
