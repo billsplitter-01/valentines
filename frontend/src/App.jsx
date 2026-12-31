@@ -401,9 +401,7 @@ function Finale({ replay, config }) {
 }
 
 function Admin({ config, setConfig, onPreview }) {
-  const [loggedIn, setLoggedIn] = useState(false);
-  const [authChecking, setAuthChecking] = useState(false);
-  const [authConfigured, setAuthConfigured] = useState(true);
+  const [loggedIn, setLoggedIn] = useState(true);
   const [activeTab, setActiveTab] = useState('Overview');
   const [draft, setDraft] = useState(() => {
     const saved = readLocalJson('chapters-draft', null);
@@ -412,8 +410,6 @@ function Admin({ config, setConfig, onPreview }) {
   const [saved, setSaved] = useState(false);
   const [saveMessage, setSaveMessage] = useState('');
   const [adminNotice, setAdminNotice] = useState('');
-  const [loginError, setLoginError] = useState('');
-  const [loggingIn, setLoggingIn] = useState(false);
   const saveTimer = useRef(null);
 
   useEffect(() => {
@@ -540,20 +536,7 @@ function Admin({ config, setConfig, onPreview }) {
     });
   };
 
-  const login = (event) => {
-    event.preventDefault();
-    setLoggedIn(true);
-  };
-  const logout = async () => {
-    try {
-      const response = await fetch(`${API_BASE}/admin/auth/logout`, { method: 'POST' });
-      if (!response.ok) throw new Error('Could not end the admin session');
-      setLoggedIn(false);
-      setSaveMessage('');
-    } catch (error) {
-      setAdminNotice(`Logout failed: ${error.message}`);
-    }
-  };
+  const logout = () => setLoggedIn(true);
   const normalizeRooms = (rooms) => rooms.map((room, index) => ({ ...room, order: index + 1, enabled: room.enabled !== false }));
   const addRoom = () => {
     if (draft.rooms.length >= 30) {
@@ -646,13 +629,6 @@ function Admin({ config, setConfig, onPreview }) {
     ...(room.musicUrl ? [{ url: room.musicUrl, title: `${room.title} · Music`, type: 'Audio' }] : []),
     ...(room.gift?.audioUrl ? [{ url: room.gift.audioUrl, title: `${room.title} · Gift audio`, type: 'Audio' }] : [])
   ]);
-  if (authChecking) return <section className="admin-login screen"><p role="status">Checking admin session…</p></section>;
-  if (!loggedIn) return <section className="admin-login screen"><motion.form initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} onSubmit={login}>
-    <CoupleLogo config={draft} compact />
-    <p className="eyebrow">Private editor</p><h2>Welcome back</h2>
-    <button className="primary-button" type="submit">Enter dashboard</button>
-  </motion.form></section>;
-
   const tabs = [['Overview', <Home />], ['Rooms & gifts', <Gift />], ['Animation', <Sparkles />], ['Media', <Music2 />], ['Settings', <Settings />]];
   return <section className="admin-screen screen">
     <aside><div className="brand"><CoupleLogo config={draft} compact /><b>Seven Chapters</b></div><nav>{tabs.map(([name, icon]) => <button key={name} className={activeTab === name ? 'active' : ''} onClick={() => setActiveTab(name)}>{icon}<span>{name}</span></button>)}</nav></aside>
